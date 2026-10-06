@@ -8,20 +8,6 @@ Valence is an autonomous, institutional-grade quantitative macroeconomic sentime
 
 ---
 
-## Table of Contents
-
-1. [Executive Summary & Core Philosophy](#1-executive-summary--core-philosophy)
-2. [The System-One Paradigm: Tri-Level Architecture Comparison](#2-the-system-one-paradigm-tri-level-architecture-comparison)
-3. [7-Tier Operational Dataflow & Architecture](#3-7-tier-operational-dataflow--architecture)
-4. [Quantitative Research & Scoring Mathematics](#4-quantitative-research--scoring-mathematics)
-5. [Institutional Terminal Guide (UI Telemetry)](#5-institutional-terminal-guide-ui-telemetry)
-6. [Dynamic Objective Knowledge Framework (OKF)](#6-dynamic-objective-knowledge-framework-okf)
-7. [Developer Quickstart & Execution Runbook](#7-developer-quickstart--execution-runbook)
-8. [Institutional Benchmarking & LLM Comparison (USP Validation)](#8-institutional-benchmarking--llm-comparison-usp-validation)
-9. [Production Operations & Resiliency Matrix](#9-production-operations--resiliency-matrix)
-
----
-
 ## 1. Executive Summary & Core Philosophy
 
 Conventional natural language processing (NLP) pipelines in quantitative finance rely on autoregressive generative Large Language Models (LLMs) such as GPT-4, Claude, or Llama. These models suffer from non-deterministic token sampling entropy, high per-call latency (2,000–5,000 ms), formatting hallucinations, and subjective confidence clustering (e.g., arbitrarily clustering around 0.8 or 0.2).
