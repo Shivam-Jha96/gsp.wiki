@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/Shivam-Jha96/gsp/master/assets/valence_social_preview.png" alt="Valence Social Preview Banner" width="100%" style="border-radius: 8px;" />
 </p>
 
-Welcome to the official technical wiki for **Valence** (formerly Global Sentiment Platform of Share Markets / GSP). 
+Welcome to the official technical wiki for **Valence**. 
 
 Valence is an autonomous, institutional-grade quantitative macroeconomic sentiment and directional signal engine. It ingests thousands of unstructured global news events in real time across four geopolitical hubs (United States, India, United Kingdom, and Japan), evaluates deterministic market sentiment using **Contrastive Language Models (CLM-8B System-One)**, stores vertically partitioned time-series signals in PostgreSQL, computes multi-period Exponential Moving Average (EMA) momentum indicators, executes automated paper trades via Alpaca's REST API, and renders low-latency telemetry to an institutional Streamlit terminal.
 
