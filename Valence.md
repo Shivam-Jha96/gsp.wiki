@@ -1,12 +1,30 @@
+# Valence — Quantitative Macro-Sentiment Platform & Institutional Terminal
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/Shivam-Jha96/gsp/master/assets/valence_social_preview.png" alt="Valence Social Preview Banner" width="100%" style="border-radius: 8px;" />
 </p>
 
-Welcome to the official technical wiki for **Valence**. 
+
+Welcome to the official technical wiki for **Valence** (formerly Global Sentiment Platform of Share Markets / GSP). 
 
 Valence is an autonomous, institutional-grade quantitative macroeconomic sentiment and directional signal engine. It ingests thousands of unstructured global news events in real time across four geopolitical hubs (United States, India, United Kingdom, and Japan), evaluates deterministic market sentiment using **Contrastive Language Models (CLM-8B System-One)**, stores vertically partitioned time-series signals in PostgreSQL, computes multi-period Exponential Moving Average (EMA) momentum indicators, executes automated paper trades via Alpaca's REST API, and renders low-latency telemetry to an institutional Streamlit terminal.
 
 ---
+
+## Table of Contents
+
+1. [Executive Summary & Core Philosophy](#1-executive-summary--core-philosophy)
+2. [The System-One Paradigm: Tri-Level Architecture Comparison](#2-the-system-one-paradigm-tri-level-architecture-comparison)
+3. [7-Tier Operational Dataflow & Architecture](#3-7-tier-operational-dataflow--architecture)
+4. [Quantitative Research & Scoring Mathematics](#4-quantitative-research--scoring-mathematics)
+5. [Institutional Terminal Guide (UI Telemetry)](#5-institutional-terminal-guide-ui-telemetry)
+6. [Dynamic Objective Knowledge Framework (OKF)](#6-dynamic-objective-knowledge-framework-okf)
+7. [Developer Quickstart & Execution Runbook](#7-developer-quickstart--execution-runbook)
+8. [Institutional Benchmarking & LLM Comparison (USP Validation)](#8-institutional-benchmarking--llm-comparison-usp-validation)
+9. [Production Operations & Resiliency Matrix](#9-production-operations--resiliency-matrix)
+
+---
+
 
 ## 1. Executive Summary & Core Philosophy
 
@@ -77,6 +95,9 @@ Valence builds upon the contrastive foundation of **TypeSafe AI's Jev** architec
 [7. Dynamic OKF Knowledge Updater (Daily Cron at 00:00 UTC via Google Gemini Flash)]
 - Scrapes central bank speeches & CPI releases -> Auto-commits updated rules to GitHub
 +-----------------------------------------------------------------------------------------+
+[8. Autonomous Constituents Sync (Fortnightly Cron via Open-Source Financial APIs)]
+- Updates regional index constituent JSON registries -> Auto-commits to GitHub
++-----------------------------------------------------------------------------------------+
 ```
 
 ### Architectural Breakdown
@@ -88,6 +109,7 @@ Valence builds upon the contrastive foundation of **TypeSafe AI's Jev** architec
 5. **Vertical Partitioning**: Separates numerical vector fields (id, created_at, sentiment_score, region_tag, index_ticker) into event_signals and stores raw JSON metadata in event_payloads.
 6. **Execution Engine**: Vectorizes EMA calculation (alpha = 0.40), executing market orders on Alpaca when crossing directional boundaries.
 7. **Institutional Terminal**: Renders continuous area plots and @st.fragment-isolated news feeds in permanent dark mode (#020617).
+8. **Knowledge & Constituents Engines**: Gemini updates OKF macro rules daily, while a fortnightly cron dynamically maintains regional index constituent registries via financial APIs.
 
 ---
 
@@ -159,12 +181,17 @@ Macroeconomic policies mutate dynamically across central banks (Federal Reserve,
 - `knowledge/uk_macro.okf.md` — Bank of England stance, Gilt yields, Sterling exchange rates, FTSE trends.
 - `knowledge/japan_macro.okf.md` — BoJ Yield Curve Control (YCC), negative rate exits, Yen carry trades.
 
-### Autonomous Updater (`src/knowledge_engine/okf_updater.py`)
+### Autonomous Macro Rules Updater (`src/knowledge_engine/okf_updater.py`)
 - Runs daily at `00:00 UTC` via GitHub Actions (`.github/workflows/update_okf.yml`).
 - Scrapes central bank speeches and macro releases, prompting Google Gemini to detect regime shifts.
 - Implements dynamic model discovery (`client.models.list()`) with automatic fallback (`gemini-3.8-flash` -> `gemini-3.7-flash` -> `gemini-2.0-flash`).
 - Strict rate pacing (`MIN_REQUEST_INTERVAL = 6.0s`) prevents free-tier API quota exhaustion.
 - Pushes verified rule updates back to `master` via automated Git bot commits.
+
+### Autonomous Index Constituents Updater (`scripts/update_constituents.py`)
+- Runs fortnightly via GitHub Actions (`.github/workflows/update_constituents.yml`).
+- Automatically fetches active index constituents (e.g., S&P 500, Nifty 50, FTSE 100) using free open-source repository APIs.
+- Pushes updated constituent JSONs to `knowledge/*_constituents.okf.json` via automated Git bot commits.
 
 ---
 
@@ -262,4 +289,5 @@ Evaluated on the **Macroeconomic Golden Benchmark Dataset** (`knowledge/benchmar
 | **Trade Execution**| Alpaca API | 99.95% | Order reject on outside-hours trading | Paper trading orders automatically queued or logged without blocking pipeline. |
 
 ---
+
 *Valence Wiki • Document Version 2.5.0 • Maintained by Quantitative Research & Engineering*
