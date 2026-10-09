@@ -1,11 +1,9 @@
-# Valence — Quantitative Macro-Sentiment Platform & Open Intelligence Terminal
-
 <p align="center">
   <img src="https://raw.githubusercontent.com/Shivam-Jha96/gsp/master/assets/valence_social_preview.png" alt="Valence Social Preview Banner" width="100%" style="border-radius: 8px;" />
 </p>
 
 
-Welcome to the official technical wiki for **Valence** (formerly Global Sentiment Platform of Share Markets / GSP). 
+Welcome to the official technical wiki for **Valence**. 
 
 Valence is an open-source quantitative macroeconomic sentiment and directional signal engine. It continuously ingests geopolitical and financial news events across four geopolitical hubs (United States, India, United Kingdom, and Japan), evaluates deterministic market sentiment using **Contrastive Language Models (CLM-8B System-One)**, stores vertically partitioned time-series signals in PostgreSQL, computes multi-period Exponential Moving Average (EMA) momentum indicators, evaluates directional stances for paper trading evaluation (order execution disabled in research MVP mode), and renders low-latency telemetry to a high-contrast dark Streamlit terminal.
 
